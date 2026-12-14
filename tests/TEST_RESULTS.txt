@@ -1,0 +1,44 @@
+PASS R3: locked formulas exact (XP=125*L^2, TT bonus, damage>=0)
+PASS P0: real Area 1 mob names (no "monster")
+PASS P0: Area 12-15 rewards populated & tagged [SUY RA]
+PASS R3: hunt h shares cooldown with hunt & typos run normal
+PASS R3: marry unlocks hunt together and hunt h t n
+PASS R3: normal heal consumes 1 life potion & bread adds +5 extra HP
+PASS P1: Dungeon D1 2P victory awards coins and unlocks Area 2
+PASS P1: Dungeon D10 HEAL bans ATTACK & 100% sword wins and unlocks Area 11
+PASS P1: Dungeon D10 HEAL permanently disables ATTACK button
+PASS P1: Dungeon D15.1 drops TIME key without unlocking area, D15.2 spawns ANOTHER TIME DRAGON
+PASS P2: Work shared 5m cooldown & area lock + Farm + Sell
+PASS P2: Cook (14 real recipes), Craft, Dismantle 80%, Enchant
+PASS P2: Gambling (coinflip, dice, cups, blackjack, slots) & Duel 7 weapons
+PASS P3: Select Menu executes command & Shop Page 1->2 & Theme toggle & Export/Import
+PASS Aliases: rpg h, h h, adv, p, i, rec, b lp, u lp, ch, tr, q/qp/qq, cf, bj, sl, di, du, dung, pr, pet, hb, hr
+PASS Exact ERPG recipes: all 7 live tabs + 4 arrow buttons + specific lookup + recipes tt
+PASS Exact ERPG profile: 2-decimal %, integer Coolness, EQUIPMENT emoji+[Enchant], MONEY + EPIC coins, RANK footer
+PASS v14 Pets: exact catch formula, Pat/Feed encounter, adv/claim, fusion, 7 info pages, tournament, ascend
+PASS v14 Badges: 28/28 list across 3 pages, claim, unlocked, select on profile
+PASS v14 Titles (209) & Achievements (225 across 6 categories)
+PASS v14 Trade: all 15 area rates + dynamic trade list + trade A all
+PASS v14 Professions: stats, Lv 5 reward Claim button, ascend
+PASS v14 Horse: 8 types, Tier Boosts, feed rename, training confirm, breeding
+PASS v14 Alchemy, EPIC Shop, Ultraining Shop & Bank XP bonus
+PASS v14 Migration: legacy save with old pet schema migrates cleanly
+PASS v15 Bug #1 & #2: FIGHTER pet drops dragon essence in D1 & training diamond prompt uses no
+PASS v15 Bug #3 & #4: omega/godly lootboxes, consumables, craft/dismantle/buy all, Merchant boost
+PASS v15 Bug #5 & #6: Time Travel preserves Bank & hardmodeUnlocked; Alchemy info/make/pocket watch
+PASS v15 Bug #7 & #8: plain-text replies (blackjack/marry/quest) + badges 23-27 + achievements
+PASS v15 Section C: Artifacts list/craft (+10% top hat trade) & Ultraining combat -> Coolrency
+PASS v15 Section C: Arena, Big Arena, Miniboss, Minintboss, Multidice, Lottery, Divorce, Donate, Give
+PASS v15 Section C: Guild create, info, stats, list, invite, kick, upgrade, raid, shop, buy, tasks, ranking
+PASS v15 Section C: VOID info, areas, debuffs, contribute, unseal 16, travel A16, void dungeon
+PASS v15 Section C: Returning Event, Christmas Event, World Boost, Code, Equipment, Eat, Progress, Stats, Top, BG, Config
+PASS v16: /card hand 3-turn swap game, evalPokerHand & deck box x2.5 multiplier
+PASS v16: Live embeds (Profile artifacts, Inventory 3-col live sort, CD, Boosts, Bank x2 drops, Lootboxer, Artifacts)
+PASS v16: Guild live embed (/20, shared raid/upgrade cd, Duel bonus) & Lottery live winner embed
+PASS v16: VOID Areas 16-20 active debuffs & interactive VOID Dungeon boss combat
+PASS v16: Xmas 14 live recipes, Candy Dragon boss fight, Xmas tasks & Returning 7-day superdaily (when enabled)
+PASS v16: Shorthand aliases (ba, mnb, bd, vo, al, prg, st, hst, help misc) & clean reset()
+PASS v17: 100% offline base64 emojis, zero external CDN image URLs, & real card hand icons
+PASS v18: Seasonal events OFF by default, live daily/weekly rewards, area overview, gear dismantle & core random events
+
+Summary: 42 passed, 0 failed

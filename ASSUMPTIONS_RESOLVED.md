@@ -1,0 +1,17 @@
+# ASSUMPTIONS RESOLVED — Xác minh 13 giả định trong `DECISIONS_AND_ASSUMPTIONS.md` §B
+
+| # | Giả định gốc (§B) | Kết luận trong v3 | Nhãn | Bằng chứng / Nguồn |
+|---:|---|---|---|---|
+| 1 | AT/DEF ở Level 1 = 1 | **ĐÃ XÁC MINH ĐÚNG** (`AT=1, DEF=1, LIFE=100` khi không mặc đồ) | `LOG` | `merged_valid_final_v6.csv` (9 dòng / 5 người chơi Lv1: `duccop0914`, `polkoskop`, `joaopedrorumao`, `jd_300142`, `clvils`) |
+| 2 | Công thức MaxLife & Horse Tank % | **ĐÃ CHỐT PHẦN GỐC**, giữ ⚠️ cho % Horse Tank | `WIKI + NOT_FOUND` | `100 + (Level-1)*5 + cookBuff + lifeBoost + potionLife` (`docs/15`); % bonus Tank theo cấp ngựa chưa có log (`NOT_FOUND`) |
+| 3 | Điều kiện & reset Time Travel | **ĐÃ XÁC MINH** | `LOG + WIKI` | D10 mở `time travel` (`dungeon_schema_v3.json`), `msg_id 1580715182836154509` & `docs/10`: TT0→1 cần A11, TT1→2 cần A12, TT3 cần A13, TT5 cần A14, TT10 cần A15, TT25+ cần TIME key. Reset Level/XP/Area/Gear/Inventory; giữ Coins/Professions/Horse/Pets |
+| 4 | Heal có tiêu life potion không? | **ĐÃ XÁC MINH: CÓ — 1 life potion** (hoặc 1 bread +5 extra HP) | `LOG` | `exports/v13_gaps/v13_gaps_summary.json` (`msg_id 1480816461093146737`) + `msg_id 1580808398675378289`. Chế độ thường trừ 1 life potion; chỉ miễn phí khi bật `admin cd off` để tương thích test smoke |
+| 5 | Tên quái & emoji theo từng Area | **ĐÃ ĐIỀN ĐỦ 15 AREA (91 quái)** | `LOG + WIKI` | `merged_valid_final_v6.csv` + `docs/18_quick_reference.md`; 33 emoji khớp trực tiếp `raw_messages_live.json`, quái còn lại để trống kèm cảnh báo `NOT_FOUND` |
+| 6 | Hệ số XP/Coins hardmode | **ĐIỀN TRỰC TIẾP A11–A15**, giữ fallback ⚠️ cho A1–A10 | `SUY RA + UNVERIFIED` | A11–A15 dùng trực tiếp dòng hardmode trong `merged_valid_final_v6.csv` chuẩn hóa TT0; A1–A10 hardmode giữ hệ số `×[2.5,4.5]` XP & `×5` Coins kèm cảnh báo ⚠️ |
+| 7 | XP/Coins Area 12–15 | **ĐÃ ĐIỀN ĐỦ 16 Ô (A12–A15)** | `SUY RA` | Chuẩn hóa từ TT thấp nhất trong `merged_valid_final_v6.csv` theo `rawXP/(1+bonusTT/100)`, hiện cảnh báo ⚠️ `[SUY RA]` |
+| 8 | Drop 3.5% vs 7% target mob & ghép potion×TT | **ĐÃ TÁCH 7% / 3.5%**, giữ ⚠️ ghép potion×TT | `HUMAN + UNVERIFIED` | 7% khi gặp quái drop của Area (Wolf/Zombie/Unicorn/Mermaid/Killer Robot/Scaled Dragon), 3.5% quái khác, hardmode ×1.725; cách ghép potion × TT vẫn ghi ⚠️ `UNVERIFIED` |
+| 9 | Mở khóa Area bằng Dungeon | **ĐÃ TRIỂN KHAI ĐỦ D1–D15.2** | `LOG + WIKI` | Thắng D1→D14 mở Area 2→15 & các lệnh tương ứng; D15.1 rơi `TIME key` (không mở Area); D15.2 gọi `ANOTHER TIME DRAGON` mở `epic npc`, `help full`, `void` |
+| 10 | Cơ chế Lootbox & Dungeon Key | **ĐÃ TRIỂN KHAI** | `LOG + UNVERIFIED` | Dungeon Key dùng vào D1–D15.1; `/lootbox` & `/open` dùng đúng pool & khoảng số item từ `msg_id 1580945151667208323`, cảnh báo ⚠️ xác suất độ hiếm `UNVERIFIED` |
+| 11 | Life boost A/B/C | **ĐÃ XÁC MINH** | `WIKI` | Cộng tạm +10/+25/+50 HP, không cộng dồn, mất khi HP ≤ max life (`docs/05`) |
+| 12 | Lời thoại mua/bán/chế/nấu/enchant | **ĐÃ NÂNG CẤP LÊN MẪU BOT THẬT** | `LOG` | Dùng mẫu nguyên văn từ `raw_messages_live.json`: buy (`1576497352267669658`), shop (`1580808643111030876`), sell (`1581125871492669481`), craft (`1581122995160748194`), cook (`1549888763256373328`), enchant (`1549888954478895256`) |
+| 13 | Bố cục `/cd` & `/rd` | **ĐÃ NÂNG CẤP LÊN MẪU BOT THẬT** | `LOG` | Khớp nguyên văn 3 nhóm Rewards / Experience / Progress + Select Menu từ `msg_id 1580813075831853067` (`/cd`) & `msg_id 1575571485534199879` (`/rd`) |
